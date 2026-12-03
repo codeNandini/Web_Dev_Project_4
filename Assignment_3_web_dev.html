@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nandini.Dev — Student Developer & Analytics Portfolio" />
+  <title>Nandini.Dev | Student Developer</title>
+  <style>
+    :root {
+      --olive: #555638;
+      --olive-deep: #45472d;
+      --cream: #deddbb;
+      --cream-2: #e7e5c8;
+      --ink: #10110b;
+      --lime: #c8dc35;
+      --muted: #77785b;
+      --line: rgba(200, 220, 53, 0.42);
+      --purple: #b59bd8;
+      --accent-coral: #ff7b54;
+      --accent-sky: #4cc9f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--olive);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    /* Keyframe Animations */
+    @keyframes colorCycle {
+      0% {
+        color: var(--accent-coral);
+      }
+      33% {
+        color: #2b59c3;
+      }
+      66% {
+        color: #7b2cbf;
+      }
+      100% {
+        color: var(--accent-coral);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .container {
+      width: min(86.25rem, calc(100% - 4rem));
+      margin: 0 auto;
+    }
+
+    /* Header & Flexbox Navigation */
+    header {
+      min-height: 6.625rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--olive-deep);
+      border-bottom: 0.0625rem solid rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+    }
+
+    .nav {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      font-size: 1.875rem;
+      font-weight: 800;
+      letter-spacing: -0.0875rem;
+      color: var(--lime);
+      transition: transform 0.25s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.03);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      color: #f1f0df;
+      font-size: 1rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--lime);
+    }
+
+    .contact-nav {
+      margin-left: 1rem;
+    }
+
+    .menu {
+      display: none;
+      background: transparent;
+      border: 0.0625rem solid var(--line);
+      color: var(--cream);
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.25rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--cream);
+      min-height: 40.625rem;
+      padding: 5.75rem 0 4.75rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.25rem;
+      align-items: center;
+      animation: fadeInUp 0.7s ease both;
+    }
+
+    .hello {
+      font-size: 0.9375rem;
+      margin-bottom: 2.25rem;
+      letter-spacing: 0.02rem;
+    }
+
+    .hello b {
+      font-size: 1.1875rem;
+      margin-right: 0.625rem;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 5vw, 4.75rem);
+      line-height: 1.05;
+      letter-spacing: -0.18rem;
+      font-weight: 800;
+      max-width: 48rem;
+    }
+
+    .animated-role {
+      display: inline-block;
+      animation: colorCycle 4.5s infinite ease-in-out;
+    }
+
+    .hero-sub {
+      margin-top: 1.25rem;
+      font-size: 1.05rem;
+      color: #2b2c1d;
+      max-width: 36rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 4.5rem;
+      font-size: 1rem;
+    }
+
+    .hero-buttons a {
+      padding: 0.65rem 1.1rem;
+      border-radius: 0.375rem;
+      transition: transform 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+
+    .hero-buttons a:first-child {
+      font-weight: 700;
+      background: var(--olive-deep);
+      color: var(--lime);
+    }
+
+    .hero-buttons a:first-child:hover {
+      transform: translateY(-0.2rem);
+      background: var(--ink);
+    }
+
+    .hero-buttons a:last-child:hover {
+      color: #6c7418;
+      transform: translateX(0.25rem);
+    }
+
+    .hero-card {
+      min-height: 28.4rem;
+      background: var(--olive-deep);
+      color: var(--cream);
+      border: 0.0625rem solid var(--line);
+      border-radius: 0.75rem;
+      padding: 2rem 1.75rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-0.35rem);
+      box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.22);
+    }
+
+    .slide-count {
+      align-self: flex-end;
+      font-size: 0.875rem;
+      color: var(--lime);
+    }
+
+    .avatar-circle {
+      width: clamp(13.5rem, 20vw, 19.375rem);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: #17221c;
+      display: grid;
+      place-items: center;
+      font-size: clamp(5rem, 8vw, 6.875rem);
+      box-shadow: inset 0 0 2.2rem rgba(0, 0, 0, 0.35);
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .card-label {
+      width: 100%;
+      text-align: center;
+      padding-top: 1.25rem;
+      border-top: 0.0625rem solid var(--line);
+      font-size: 0.875rem;
+      letter-spacing: 0.125rem;
+      color: var(--cream-2);
+    }
+
+    /* Ticker */
+    .ticker {
+      border-bottom: 0.0625rem solid rgba(0, 0, 0, 0.18);
+      border-top: 0.0625rem solid rgba(0, 0, 0, 0.18);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 1.65rem 0;
+      color: var(--lime);
+      font-size: 0.9375rem;
+      letter-spacing: 0.0625rem;
+      text-transform: uppercase;
+    }
+
+    .ticker span {
+      text-align: center;
+      padding: 0 0.5rem;
+    }
+
+    /* Content Sections */
+    section.content-section {
+      padding: 7.5rem 0;
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2.2rem;
+      margin-bottom: 3.6rem;
+    }
+
+    .kicker {
+      color: var(--lime);
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.1875rem;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: clamp(2.35rem, 4vw, 3.5rem);
+      color: var(--cream);
+      line-height: 1.08;
+      letter-spacing: -0.125rem;
+      margin-top: 1.1rem;
+    }
+
+    .section-note {
+      color: var(--lime);
+      max-width: 24.5rem;
+      font-size: 1.0625rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.95fr;
+      gap: 2rem;
+    }
+
+    .paper-card {
+      background: var(--cream);
+      border-radius: 0.625rem;
+      padding: 3rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .paper-card:hover {
+      transform: translateY(-0.25rem);
+      box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.16);
+    }
+
+    .about-main {
+      border: 0.0625rem solid var(--purple);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .paper-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .paper-card p {
+      font-size: 1.125rem;
+      max-width: 47.5rem;
+    }
+
+    .quick-facts {
+      padding: 2.8rem;
+    }
+
+    .quick-facts h3 {
+      font-size: 1.45rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .fact {
+      padding: 0.95rem 0;
+      border-bottom: 0.0625rem solid var(--line);
+    }
+
+    .fact:last-child {
+      border-bottom: none;
+    }
+
+    .fact small {
+      display: block;
+      color: #77765d;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .fact span {
+      font-size: 1.0625rem;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--cream);
+      border-radius: 0.5625rem;
+      padding: 1.85rem 1.625rem;
+      min-height: 15.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .skill-card:hover,
+    .project-card:hover {
+      transform: translateY(-0.35rem);
+      box-shadow: 0 0.85rem 1.6rem rgba(0, 0, 0, 0.2);
+    }
+
+    .skill-card:hover {
+      background: var(--cream-2);
+    }
+
+    .skill-icon {
+      font-size: 2.125rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-card h3 {
+      font-size: 1.375rem;
+      margin-bottom: 0.625rem;
+    }
+
+    .skill-card p {
+      font-size: 0.9375rem;
+      flex: 1;
+    }
+
+    .skill-status {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.0625rem;
+      text-transform: uppercase;
+      color: var(--olive-deep);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.625rem;
+    }
+
+    .project-card {
+      background: var(--cream);
+      border-radius: 0.625rem;
+      padding: 1.625rem 1.875rem 1.875rem;
+      min-height: 24.3rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-number {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.125rem;
+      color: var(--olive-deep);
+    }
+
+    .project-art {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      font-size: 4.5rem;
+      min-height: 10.6rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.6875rem;
+      margin-bottom: 0.625rem;
+    }
+
+    .project-card p {
+      font-size: 1rem;
+      margin-bottom: 1.375rem;
+    }
+
+    .tags {
+      display: flex;
+      gap: 0.625rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      border: 0.0625rem solid rgba(30, 31, 20, 0.38);
+      border-radius: 1.375rem;
+      padding: 0.375rem 1rem;
+      font-size: 0.8125rem;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .tag:hover {
+      background: var(--olive-deep);
+      color: var(--lime);
+    }
+
+    /* Journey */
+    .journey-list {
+      border-left: 0.125rem solid var(--lime);
+      margin: 2.8rem 0 0 0.75rem;
+      padding-left: 2.375rem;
+      display: grid;
+      gap: 3rem;
+    }
+
+    .milestone {
+      position: relative;
+    }
+
+    .milestone::before {
+      content: "";
+      position: absolute;
+      width: 0.875rem;
+      height: 0.875rem;
+      border-radius: 50%;
+      background: var(--cream);
+      left: -2.875rem;
+      top: 0.5rem;
+    }
+
+    .milestone h3 {
+      font-size: 1.4375rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .milestone p {
+      color: var(--lime);
+      font-size: 1.0625rem;
+    }
+
+    .milestone small {
+      display: block;
+      color: var(--lime);
+      letter-spacing: 0.125rem;
+      margin-top: 0.625rem;
+    }
+
+    /* Contact */
+    .contact-panel {
+      background: var(--cream);
+      border-radius: 0.625rem;
+      padding: 3.875rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.4rem;
+    }
+
+    .contact-panel h2 {
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.125rem;
+      margin: 1.75rem 0;
+    }
+
+    .contact-panel p {
+      font-size: 1.0625rem;
+      max-width: 31.25rem;
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 0.875rem;
+      margin-top: 2.375rem;
+    }
+
+    .contact-details div {
+      font-size: 1rem;
+    }
+
+    form {
+      display: grid;
+      gap: 1.0625rem;
+    }
+
+    form label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      background: transparent;
+      border: 0.0625rem solid #77765e;
+      border-radius: 0.375rem;
+      padding: 1rem;
+      margin-top: 0.5rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--olive-deep);
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    textarea {
+      min-height: 7.5rem;
+      resize: vertical;
+    }
+
+    .submit {
+      background: transparent;
+      border: 0.0625rem solid #77765e;
+      border-radius: 0.375rem;
+      padding: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .submit:hover {
+      background: var(--lime);
+      transform: translateY(-0.125rem);
+    }
+
+    /* Footer */
+    footer {
+      padding: 1.75rem 0;
+      text-align: center;
+      color: #e6e5d1;
+      border-top: 0.0625rem solid rgba(0, 0, 0, 0.25);
+      font-size: 0.875rem;
+    }
+
+    /* Tablet Breakpoint (<= 900px) */
+    @media (max-width: 900px) {
+      .container {
+        width: min(100% - 2.5rem, 86.25rem);
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        min-height: 24rem;
+      }
+
+      .hero-buttons {
+        margin-top: 3rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .contact-panel {
+        grid-template-columns: 1fr;
+        padding: 2.5rem;
+      }
+    }
+
+    /* Mobile Breakpoint (<= 600px) */
+    @media (max-width: 600px) {
+      header {
+        min-height: 4.875rem;
+      }
+
+      .logo {
+        font-size: 1.5625rem;
+      }
+
+      .menu {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 4.875rem;
+        left: 0;
+        right: 0;
+        background: var(--olive-deep);
+        padding: 1.375rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.125rem;
+        border-bottom: 0.0625rem solid rgba(0, 0, 0, 0.4);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .contact-nav {
+        margin-left: 0;
+      }
+
+      .container {
+        width: calc(100% - 2rem);
+      }
+
+      .hero {
+        padding: 3.75rem 0;
+      }
+
+      .hello {
+        margin-bottom: 1.75rem;
+      }
+
+      h1 {
+        font-size: 2.6rem;
+        letter-spacing: -0.12rem;
+      }
+
+      .hero-buttons {
+        margin-top: 2.5rem;
+        gap: 1rem;
+      }
+
+      .ticker {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.125rem;
+        font-size: 0.75rem;
+      }
+
+      section.content-section {
+        padding: 5rem 0;
+      }
+
+      .paper-card {
+        padding: 1.75rem;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-card {
+        min-height: 12.5rem;
+      }
+
+      .project-card {
+        min-height: 20rem;
+      }
+
+      .contact-panel {
+        padding: 1.75rem;
+      }
+
+      .contact-panel h2 {
+        font-size: 2.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home">Nandini.Dev</a>
+      <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Journey</a>
+        <a class="contact-nav" href="#contact">Contact ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="hello"><b>●</b> HELLO, WORLD! 👋</div>
+          <h1>
+            I'm Nandini,<br />
+            <span class="animated-role">Student Developer</span>
+          </h1>
+          <p class="hero-sub">
+            Building responsive web interfaces and exploring data-driven solutions with consistency and creativity.
+          </p>
+          <div class="hero-buttons">
+            <a href="#projects">Explore My Work ↗</a>
+            <a href="#about">More About Me →</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <span class="slide-count">01 / 06</span>
+          <div class="avatar-circle" role="img" aria-label="Student developer avatar">👩‍💻</div>
+          <div class="card-label">CREATIVE &amp; ANALYTICAL MINDSET</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker">
+      <span>01. Web Development</span>
+      <span>02. Responsive UI</span>
+      <span>03. Data Analytics</span>
+      <span>04. Continuous Learning</span>
+    </div>
+
+    <section class="content-section" id="about">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <div class="kicker">01 / About Me</div>
+            <h2 class="section-title">Curious by nature.</h2>
+          </div>
+          <p class="section-note">Every project starts with curiosity and a willingness to learn something new.</p>
+        </div>
+        <div class="about-grid">
+          <article class="paper-card about-main">
+            <h3>Hello, I'm Nandini 👋</h3>
+            <p>
+              I am a student developer building responsive web pages and practising data analysis. My aim is to sharpen my front-end craft, write clean code, and grow with every hands-on project.
+            </p>
+          </article>
+          <aside class="paper-card quick-facts">
+            <h3>Quick Facts.</h3>
+            <div class="fact"><small>EDUCATION</small><span>BCA (AI &amp; DS)</span></div>
+            <div class="fact"><small>LOCATION</small><span>Bhondsi, Haryana</span></div>
+            <div class="fact"><small>INTERESTS</small><span>Web Design, UI &amp; Analytics</span></div>
+            <div class="fact"><small>CURRENTLY LEARNING</small><span>Responsive CSS, Grid &amp; JS</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="skills">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <div class="kicker">02 / My Skills</div>
+            <h2 class="section-title">Tools I'm working with.</h2>
+          </div>
+          <p class="section-note">Core web and analytics tools I practise regularly.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-icon">🐍</div>
+            <h3>Python</h3>
+            <p>Data handling, scripting, and analytical workflows.</p>
+            <span class="skill-status">Learning</span>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">▦</div>
+            <h3>SQL</h3>
+            <p>Querying, filtering, and organizing structured data.</p>
+            <span class="skill-status">Practising</span>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">📊</div>
+            <h3>Power BI</h3>
+            <p>Interactive dashboards and visual storytelling.</p>
+            <span class="skill-status">Exploring</span>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">📈</div>
+            <h3>Excel</h3>
+            <p>Data cleaning, formulas, and summary reporting.</p>
+            <span class="skill-status">Practising</span>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">◎</div>
+            <h3>HTML5 &amp; CSS3</h3>
+            <p>Semantic markup, Flexbox, CSS Grid, and animations.</p>
+            <span class="skill-status">Building</span>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">⚙️</div>
+            <h3>JavaScript</h3>
+            <p>DOM interaction and dynamic UI behavior.</p>
+            <span class="skill-status">Exploring</span>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">🐙</div>
+            <h3>Git &amp; GitHub</h3>
+            <p>Version control, commits, and repository management.</p>
+            <span class="skill-status">Practising</span>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon">📱</div>
+            <h3>Responsive Design</h3>
+            <p>Mobile-first layouts and fluid relative sizing.</p>
+            <span class="skill-status">Building</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="projects">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <div class="kicker">03 / My Projects</div>
+            <h2 class="section-title">Ideas into projects.</h2>
+          </div>
+          <p class="section-note">Selected projects and concepts reflecting web and data practice.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-number">PROJECT 01</div>
+            <div class="project-art">📊</div>
+            <h3>Sales Data Analysis</h3>
+            <p>Explore sales trends, compare regional performance, and extract actionable insights from structured datasets.</p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Visualization</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-number">PROJECT 02</div>
+            <div class="project-art">📈</div>
+            <h3>Interactive Dashboard</h3>
+            <p>A clean dashboard concept presenting key performance metrics for quick decision-making.</p>
+            <div class="tags">
+              <span class="tag">Power BI</span>
+              <span class="tag">Excel</span>
+              <span class="tag">Analytics</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-number">PROJECT 03</div>
+            <div class="project-art">💡</div>
+            <h3>Exploratory Data Analysis</h3>
+            <p>Focused on cleaning raw records, identifying anomalies, and summarizing key patterns clearly.</p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Insights</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-number">PROJECT 04</div>
+            <div class="project-art">🌐</div>
+            <h3>Responsive Web Portfolio</h3>
+            <p>Multi-section web portfolio upgraded with Flexbox, CSS Grid, keyframe animations, and media queries.</p>
+            <div class="tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3 Grid</span>
+              <span class="tag">Responsive UI</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-number">PROJECT 05</div>
+            <div class="project-art">💡</div>
+            <h3>Data Validation</h3>
+            <p>Data Validation is the process of checking data for accuracy, consistency, and completeness to ensure it is correct and reliable.</p>
+            <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Analytics</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="journey">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <div class="kicker">04 / My Journey</div>
+            <h2 class="section-title">Progress, not perfection.</h2>
+          </div>
+          <p class="section-note">Every small step is part of a bigger journey.</p>
+        </div>
+        <div class="journey-list">
+          <div class="milestone">
+            <h3>Started Learning Data Technology</h3>
+            <p>Built curiosity around coding, data, and digital tools.</p>
+            <small>MILESTONE 01</small>
+          </div>
+          <div class="milestone">
+            <h3>Explored Data Analytics</h3>
+            <p>Started practising data handling, analysis, and visualization.</p>
+            <small>MILESTONE 02</small>
+          </div>
+          <div class="milestone">
+            <h3>Upgraded Responsive Portfolio (Lab 3)</h3>
+            <p>Enhanced layout architecture with Flexbox, Grid, animations, and responsive breakpoints.</p>
+            <small>MILESTONE 03</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <div class="kicker" style="color: #6d741d">GET IN TOUCH</div>
+            <h2>Have an idea?<br />Let's Connect.</h2>
+            <p>I'm always interested in learning new things, sharing ideas, and exploring creative projects.</p>
+            <div class="contact-details">
+              <div>📧 &nbsp; nandini@example.com</div>
+              <div>📍 &nbsp; Bhondsi, Haryana</div>
+              <div>💻 &nbsp; Open to learning &amp; collaboration</div>
+            </div>
+          </div>
+          <form id="contactForm">
+            <label>Your Name
+              <input id="senderName" type="text" placeholder="Enter your name" required />
+            </label>
+            <label>Your Email
+              <input id="senderEmail" type="email" placeholder="Enter your email" required />
+            </label>
+            <label>Your Message
+              <textarea id="senderMessage" placeholder="Write your message..." required></textarea>
+            </label>
+            <label>GitHub ID
+              <input id="sendergithub" type="text" placeholder="Enter your GitHub username" required />
+            </label>
+            <button class="submit" type="submit">Send Message ↗</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year">2026</span> Nandini.Dev. Built with curiosity and code.
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    const yearEl = document.getElementById("year");
+    const contactForm = document.getElementById("contactForm");
+
+    if (menuBtn && navLinks) {
+      menuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+      });
+    }
+
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    if (contactForm) {
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("Thanks for reaching out! Your message has been noted.");
+        contactForm.reset();
+      });
+    }
+  </script>
+</body>
+</html>
